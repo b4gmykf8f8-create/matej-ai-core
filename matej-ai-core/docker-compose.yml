@@ -1,0 +1,19 @@
+services:
+  matej-ai-core:
+    build: .
+    image: matej-ai-core:latest
+    container_name: matej-ai-core
+    env_file:
+      - .env
+    volumes:
+      - ./app:/app
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "8099:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
